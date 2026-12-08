@@ -1,0 +1,103 @@
+
+.cooking-page {
+    isolation: isolate;
+    background-color: #fff;
+}
+
+.cooking-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url('../assets/img/mealsbackground.jpg') center / cover no-repeat;
+    opacity: 0.6;
+}
+
+.cooking-content {
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #292522;
+    font-family: Georgia, 'Times New Roman', serif;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(58, 37, 22, 0.16);
+}
+
+.cooking-recipes {
+    padding: 1.25rem;
+    border-inline-start: 3px solid #a45d3e;
+    border-radius: 0.5rem;
+    background-color: #f8eee3;
+}
+
+.cooking-recipes > ol {
+    margin-bottom: 0;
+}
+
+.cooking-nutrition {
+    margin-top: 4rem;
+}
+
+#nutrition-dashboard {
+    position: relative;
+    left: 50%;
+    width: 81.6vw;
+    transform: translateX(-50%);
+}
+
+#nutrition-dashboard iframe {
+    display: block;
+    width: 100% !important;
+    max-width: none;
+}
+
+.cooking-dishes {
+    margin-top: 6rem;
+}
+
+.cooking-dishes .ratio {
+    border-radius: 0.85rem !important;
+    box-shadow: 0 0.25rem 0.75rem rgba(58, 37, 22, 0.15);
+}
+
+.cooking-content a[href="#nutrition"],
+.cooking-content a[href="#recipes"] {
+    color: #853c27;
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+}
+
+.cooking-content h2,
+.cooking-content h3 {
+    color: #513c2d;
+    font-family: 'Open Sans', Arial, sans-serif;
+}
+
+#recipes,
+#nutrition {
+    scroll-margin-top: 6rem;
+}
+
+.cooking-game-link {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.cooking-game-link a {
+    display: inline-block;
+    padding: 0.85em 1.15em;
+    border-radius: 0.75rem;
+    background: linear-gradient(115deg, #a63425, #81345f 60%, #513583);
+    color: #fff;
+    font: 800 clamp(1.35rem, 4vw, 2.25rem)/1.2 'Open Sans', Arial, sans-serif;
+    text-decoration: none;
+    box-shadow: 0 0.35rem 0 #392454;
+}
+
+.cooking-game-link a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.cooking-game-link a:focus-visible {
+    outline: 3px solid #513583;
+    outline-offset: 5px;
+}
