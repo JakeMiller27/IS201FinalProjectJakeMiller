@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pantry Challenge</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f7eddf; color: #30231d; font: 1rem/1.5 system-ui, sans-serif; }
+        main { width: min(52rem, 100% - 2rem); margin: 2rem auto; }
+        a { color: #803b27; }
+        h1 { font: bold clamp(2.8rem, 8vw, 5rem)/1 Georgia, serif; margin: 1rem 0; }
+        h2 { font-family: Georgia, serif; margin-top: 0; }
+        .card { background: #fffaf3; padding: clamp(1rem, 4vw, 2rem); border: 1px solid #dac5af; border-radius: 1rem; }
+        .guests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; list-style: none; padding: 0; margin: 1rem 0; }
+        .guest { background: #fffaf3; border: 2px solid transparent; border-radius: .65rem; padding: .55rem .25rem; text-align: center; }
+        .guest[aria-current="step"] { border-color: #803b27; background: #f6dfca; }
+        .guest canvas { display: block; width: min(65%, 4rem); height: auto; margin: 0 auto .25rem; image-rendering: pixelated; }
+        .guest[aria-current="step"] canvas { width: min(100%, 6.5rem); }
+        .pantry { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; margin: 1rem 0; }
+        label { display: flex; align-items: start; gap: .6rem; padding: .75rem; border: 1px solid #dac5af; border-radius: .5rem; cursor: pointer; }
+        label:has(:checked) { background: #f6dfca; border-color: #803b27; }
+        input { accent-color: #803b27; margin-top: .35rem; }
+        .food-icon { font-size: 1.6rem; line-height: 1.15; }
+        small { display: block; }
+        button { padding: .7rem 1rem; border: 1px solid #803b27; border-radius: .5rem; background: #803b27; color: white; font: inherit; cursor: pointer; }
+        button:disabled { opacity: .6; cursor: default; }
+        button + button { background: transparent; color: #803b27; }
+        :focus-visible { outline: 3px solid #375b45; outline-offset: 3px; }
+        #feedback:empty { margin: 0; }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="fromscratch.html">← Back to Cooking</a>
+        <h1>Pantry Challenge</h1>
+        <p>Build a plate for each guest using exactly three ingredients. Stay within budget and meet every request.</p>
+        <ul class="guests" id="guests" aria-label="Dinner guests"></ul>
+        <section class="card" aria-labelledby="challenge">
+            <p id="progress"></p>
+            <h2 id="challenge" tabindex="-1"></h2>
+            <p id="request"></p>
+            <form id="plate">
+                <div id="pantry" class="pantry" role="group" aria-label="Pantry ingredients"></div>
+                <p id="total" aria-live="polite"></p>
+                <button id="serve" type="submit">Serve plate</button>
+                <button id="next" type="button" hidden>Next guest</button>
+            </form>
+            <p id="feedback" role="status"></p>
+        </section>
+    </main>
+    <script>
+        const ingredients = [
+            { name: 'Ground beef', icon: '🥩', cost: 4, tags: ['protein'] },
+            { name: 'Eggs', icon: '🥚', cost: 2, tags: ['protein', 'vegetarian'] },
+            { name: 'Black beans', icon: '🫘', cost: 2, tags: ['protein', 'vegetarian'] },
+            { name: 'Sweet potato', icon: '🍠', cost: 2, tags: ['vegetable', 'vegetarian'] },
+            { name: 'Cabbage', icon: '🥬', cost: 1, tags: ['vegetable', 'crunchy', 'vegetarian'] },
+            { name: 'Greek yogurt', icon: '🥣', cost: 2, tags: ['creamy', 'vegetarian'] },
+            { name: 'Pumpkin seeds', icon: '🎃', cost: 2, tags: ['crunchy', 'vegetarian'] },
+            { name: 'Avocado', icon: '🥑', cost: 3, tags: ['creamy', 'vegetarian'] },
+            { name: 'Chicken thighs', icon: '🍗', cost: 3, tags: ['protein'] },
+            { name: 'Tofu', icon: '◻️', cost: 2, tags: ['protein', 'vegetarian'] },
+            { name: 'Bell pepper', icon: '🫑', cost: 1, tags: ['vegetable', 'crunchy', 'vegetarian'] },
+            { name: 'Roasted broccoli', icon: '🥦', cost: 2, tags: ['vegetable', 'vegetarian'] },
+            { name: 'Tortilla chips', icon: '🌽', cost: 1, tags: ['crunchy', 'vegetarian'] },
+            { name: 'Sour cream', icon: '🥄', cost: 2, tags: ['creamy', 'vegetarian'] },
+        ];
+
+        const challenges = [
+            { guest: 'The lunch break', budget: 5, needs: ['protein', 'vegetable', 'crunchy'], vegetarian: false },
+            { guest: 'The vegetarian guest', budget: 6, needs: ['protein', 'crunchy', 'creamy'], vegetarian: true },
+            { guest: 'The taco night regular', budget: 7, needs: ['vegetable', 'creamy'], vegetarian: false, ingredient: 'Ground beef' },
+        ];
+
+        const portraits = [
+            {
+                name: 'Maya',
+                description: 'Woman with dark brown skin, curly hair, and a gold jacket',
+                palette: { H: '#291a24', S: '#8b5035', E: '#24191d', T: '#df9e28', D: '#fff0bd' },
+                pixels: ['...HHHHHH...', '..HHHHHHHH..', '.HHHSSSHHHH.', '.HHSSSSSHHH.', '.HHSESESSHH.', '.HHSSSSSHHH.', '..HHSSSHHH..', '....SSSS....', '..TTTDDTTT..', '.TTTTDDTTTT.', '.TTTTDDTTTT.', '.TTTTTTTTTT.'],
+            },
+            {
+                name: 'Leo',
+                description: 'Man with light skin, a brown beard, and a green collared shirt',
+                palette: { H: '#663b2a', S: '#efb88d', E: '#332722', T: '#346451', D: '#a6c4a2' },
+                pixels: ['...HHHHHH...', '..HHHHHHHH..', '..HHSSSSSH..', '..HSSSSSSH..', '..SSESSESS..', '..SHSSSSHSS.', '...HHSHHH...', '....HHHH....', '..TTDTTDTT..', '.TTTTDDTTTT.', '.TTTTDTTTTT.', '.TTTTTTTTTT.'],
+            },
+            {
+                name: 'Eli',
+                description: 'Nonbinary guest with tan skin, purple hair, and a blue striped sweater',
+                palette: { H: '#604091', S: '#bf8054', E: '#302338', T: '#356290', D: '#d9e5ff' },
+                pixels: ['....HHHHH...', '..HHHHHHHH..', '..HHHHSSSH..', '..HHSSSSSS..', '..SSESSESS..', '..SSSSSSSS..', '...SSSSSS...', '....SSSS....', '..TTTTTTTT..', '.DDDDDDDDDD.', '.TTTTTTTTTT.', '.DDDDDDDDDD.'],
+            },
+            {
+                name: 'Nia', description: 'Woman with deep brown skin, a high bun, and a teal hoodie',
+                palette: { H: '#231929', S: '#683c2b', E: '#211722', T: '#22877e', D: '#b3e2d8' },
+                pixels: ['....HHH.....', '....HHH.....', '...HHHHHH...', '..HHHHHHHH..', '..SSESSESS..', '..SSSSSSSS..', '...SSSSSS...', '....SSSS....', '..DDTTDDTT..', '.TTDTTDTTTT.', '.TTDTTDTTTT.', '.TTTTTTTTTT.'],
+            },
+            {
+                name: 'Mateo', description: 'Man with medium brown skin, black hair, and a red plaid shirt',
+                palette: { H: '#231e27', S: '#a96342', E: '#231e27', T: '#a23838', D: '#f1a18a' },
+                pixels: ['............', '...HHHHHH...', '..HHHHHHHH..', '..HHSSSSSH..', '..SSESSESS..', '..SSHHHHSS..', '...SSSSSS...', '....SSSS....', '..TDDTTDDT..', '.DDDDDDDDDD.', '.TTDDTTDDTT.', '.DDDDDDDDDD.'],
+            },
+            {
+                name: 'Jun', description: 'Nonbinary guest with light golden skin, black hair, and denim overalls',
+                palette: { H: '#27232c', S: '#e2a778', E: '#27232c', T: '#3b638a', D: '#f4d26a' },
+                pixels: ['....HHHH....', '..HHHHHHHH..', '..HHHHHHSH..', '..HSSSSSSH..', '..SSESSESS..', '..SSSSSSSS..', '...SSSSSS...', '....SSSS....', '..DTDDDTDD..', '.DDTDDDTDDD.', '.DDTTTTTDDD.', '.DTTTTTTTDD.'],
+            },
+            {
+                name: 'Sofia', description: 'Woman with fair skin, long auburn hair, and a lilac cardigan',
+                palette: { H: '#963e32', S: '#f3bea1', E: '#40292c', T: '#9170b5', D: '#f2d9ef' },
+                pixels: ['...HHHHHH...', '..HHHHHHHH..', '..HHHSSSHH..', '.HHSSSSSSHH.', '.HHSESESSHH.', '.HHSSSSSSHH.', '.HHHSSSSHHH.', '.HHHSSSSHHH.', '..TTTDDTTT..', '.TTTTDDTTTT.', '.TTTTDDTTTT.', '.TTTTDDTTTT.'],
+            },
+            {
+                name: 'Amir', description: 'Man with warm brown skin, a blue cap, and an orange jersey',
+                palette: { H: '#3b577d', S: '#bc8255', E: '#332329', T: '#c55c28', D: '#ffe0a3' },
+                pixels: ['............', '...HHHHHH...', '..HHHHHHHH..', '..HHHHHHHHH.', '..SSESSESS..', '..SSSSSSSS..', '...SSSSSS...', '....SSSS....', '..DDTTTTDD..', '.DTTTTTTTTD.', '.TTTDDDDTTT.', '.TTTTTTTTTT.'],
+            },
+            {
+                name: 'Rowan', description: 'Nonbinary guest with dark skin, cropped hair, and a pink vest',
+                palette: { H: '#302220', S: '#744635', E: '#21191c', T: '#b64e79', D: '#f6e8d7' },
+                pixels: ['............', '...HHHHHH...', '..HHHHHHHH..', '..HSSSSSSH..', '..SSESSESS..', '..SSSSSSSS..', '...SSSSSS...', '....SSSS....', '..DDTDDTDD..', '.DDTTDDTTDD.', '.DDTTTTTTDD.', '.DDTTTTTTDD.'],
+            },
+            {
+                name: 'Ava', description: 'Woman with olive skin, a plum headscarf, and a cream coat',
+                palette: { H: '#704466', S: '#c58f63', E: '#36212e', T: '#dfc9a8', D: '#956982' },
+                pixels: ['...HHHHHH...', '..HHHHHHHH..', '.HHHHHHHHHH.', '.HHSSSSSSHH.', '.HHSESESSHH.', '.HHSSSSSSHH.', '..HHSSSSHH..', '...HHHHHH...', '..TTDDDDTT..', '.TTTTDDTTTT.', '.TTTTDDTTTT.', '.TTTTTTTTTT.'],
+            },
+        ];
+
+        const guestList = document.querySelector('#guests');
+        let currentGuests = portraits.slice(0, challenges.length);
+        let guestCards;
+
+        function renderGuestCard(portrait) {
+            const card = document.createElement('li');
+            card.className = 'guest';
+            const canvas = document.createElement('canvas');
+            canvas.width = 12;
+            canvas.height = 12;
+            canvas.setAttribute('role', 'img');
+            canvas.setAttribute('aria-label', portrait.description);
+            const context = canvas.getContext('2d');
+            portrait.pixels.forEach((row, y) => {
+                Array.from(row).forEach((pixel, x) => {
+                    if (pixel === '.') return;
+                    context.fillStyle = portrait.palette[pixel];
+                    context.fillRect(x, y, 1, 1);
+                });
+            });
+            card.append(canvas, portrait.name);
+            return card;
+        }
+
+        function showGuests() {
+            guestCards = currentGuests.map(renderGuestCard);
+            guestList.replaceChildren(...guestCards);
+        }
+
+        const form = document.querySelector('#plate');
+        const pantry = document.querySelector('#pantry');
+        const heading = document.querySelector('#challenge');
+        const feedback = document.querySelector('#feedback');
+        const serve = document.querySelector('#serve');
+        const next = document.querySelector('#next');
+        let round = 0;
+
+        function selectedIngredients() {
+            return Array.from(pantry.querySelectorAll(':checked'), input => ingredients[Number(input.value)]);
+        }
+
+        function plateCost(plate) {
+            return plate.reduce((sum, ingredient) => sum + ingredient.cost, 0);
+        }
+
+        function updateTotal() {
+            const plate = selectedIngredients();
+            document.querySelector('#total').textContent = `${plate.length} of 3 ingredients · $${plateCost(plate)} of $${challenges[round].budget}`;
+        }
+
+        function showChallenge() {
+            const challenge = challenges[round];
+            guestCards.forEach((card, index) => {
+                if (index === round) card.setAttribute('aria-current', 'step');
+                else card.removeAttribute('aria-current');
+            });
+            document.querySelector('#progress').textContent = `Guest ${round + 1} of ${challenges.length}`;
+            heading.textContent = `${currentGuests[round].name} · ${challenge.guest}`;
+            const requirements = [...challenge.needs];
+            if (challenge.vegetarian) requirements.push('all ingredients vegetarian');
+            if (challenge.ingredient) requirements.push(challenge.ingredient);
+            document.querySelector('#request').textContent = `Requests: ${requirements.join(', ')}. Budget: $${challenge.budget}.`;
+            pantry.replaceChildren();
+            ingredients.forEach((ingredient, index) => {
+                const label = document.createElement('label');
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.value = index;
+                const icon = document.createElement('span');
+                icon.className = 'food-icon';
+                icon.setAttribute('aria-hidden', 'true');
+                icon.textContent = ingredient.icon;
+                const description = document.createElement('span');
+                description.textContent = `${ingredient.name} · $${ingredient.cost}`;
+                const tags = document.createElement('small');
+                tags.textContent = ingredient.tags.join(' · ');
+                description.append(tags);
+                label.append(checkbox, icon, description);
+                pantry.append(label);
+            });
+            feedback.textContent = '';
+            serve.disabled = false;
+            next.hidden = true;
+            updateTotal();
+        }
+
+        pantry.addEventListener('change', () => {
+            feedback.textContent = '';
+            updateTotal();
+        });
+
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            const challenge = challenges[round];
+            const plate = selectedIngredients();
+            const tags = new Set(plate.flatMap(ingredient => ingredient.tags));
+            const problems = [];
+            if (plate.length !== 3) problems.push('Choose exactly three ingredients.');
+            if (plateCost(plate) > challenge.budget) problems.push('Your plate is over budget.');
+            const missing = challenge.needs.filter(tag => !tags.has(tag));
+            if (missing.length) problems.push(`Still needed: ${missing.join(', ')}.`);
+            if (challenge.vegetarian && plate.some(ingredient => !ingredient.tags.includes('vegetarian'))) {
+                problems.push('Every ingredient must be vegetarian.');
+            }
+            if (challenge.ingredient && !plate.some(ingredient => ingredient.name === challenge.ingredient)) {
+                problems.push(`Include ${challenge.ingredient.toLowerCase()}.`);
+            }
+            if (problems.length) {
+                feedback.textContent = problems.join(' ');
+                return;
+            }
+            const finished = round === challenges.length - 1;
+            feedback.textContent = finished ? 'You served all three guests!' : 'Plate served! You met every request.';
+            pantry.querySelectorAll('input').forEach(input => { input.disabled = true; });
+            serve.disabled = true;
+            next.textContent = finished ? 'Play again' : 'Next guest';
+            next.hidden = false;
+            next.focus();
+        });
+
+        next.addEventListener('click', () => {
+            round = (round + 1) % challenges.length;
+            if (round === 0) {
+                const available = portraits.filter(portrait => !currentGuests.includes(portrait));
+                currentGuests = Array.from({ length: challenges.length }, () => {
+                    const index = Math.floor(Math.random() * available.length);
+                    return available.splice(index, 1)[0];
+                });
+                showGuests();
+            }
+            showChallenge();
+            heading.focus();
+        });
+
+        showGuests();
+        showChallenge();
+    </script>
+</body>
+</html>

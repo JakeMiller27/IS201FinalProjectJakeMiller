@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Cooking</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        <link href="css/fromscratch.css" rel="stylesheet" />
+    </head>
+    <body class="cooking-page">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="index.html">:)</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="post.html">Sample Post</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="contact.html">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="fromscratch.html" aria-current="page">Cooking</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Page Header-->
+        <header class="masthead" style="background-image: url('assets/img/nutritionbackground.jpg')">
+            <div class="container position-relative px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <div class="page-heading">
+                            <h1>Cooking</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content-->
+        <main class="mb-4">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7 cooking-content p-4 p-md-5">
+                        <h2>What's this now?</h2>
+                        <p>You've stumbled across my latest fascination: cooking. Here I will lead you through my culinary journey as an aspiring cook.
+                        </p>
+                        <p><a href="#nutrition">Jump to Nutrition</a></p>
+                        <div class="cooking-recipes">
+                            <h3 id="recipes">Recipes</h3>
+                            <p>Below are some of the most nutritious foods I've become obsessed with and how I cook them</p>
+                            <ol>
+                                <li>
+                                    Ground Beef
+                                    <ul>
+                                    <li>Tacos</li>
+                                    <li>Bowl</li>
+                                    </ul>
+                                </li>
+                                <li>Sweet Potato</li>
+                                    <ul>
+                                    <li>Oven-baked</li>
+                                    <li>Fries</li>
+                                    </ul>
+                                </li>
+                                <li>Eggs</li>
+                                    <ul>
+                                    <li>Scrambled</li>
+                                    <li>Over easy</li>
+                                    <li>Cheesy</li>
+                                    </ul>
+                                <li>Greek Yogurt</li>
+                                    <ul>
+                                    <li>Frozen berry bowl</li>
+                                    <li>Apple pie bowl</li>
+                                    </ul>
+                            </ol>
+                        </div>
+                        <div class="cooking-nutrition">
+                            <h2 id="nutrition">Nutrition</h2>
+                            <p>Below is a video full of helpful nutritional information</p>
+                            <div class="ratio ratio-16x9 my-4">
+                                <iframe
+                                    src="https://www.youtube.com/embed/QVgeB5iWcBc"
+                                    title="Cooking video"
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <h3>Nutrition Facts Dashboard</h3>
+                            <div class="tableauPlaceholder" id="nutrition-dashboard">
+                                <noscript>
+                                    <p>Enable JavaScript to use the interactive dashboard.</p>
+                                </noscript>
+                                <object class="tableauViz" style="display: none;">
+                                    <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F" />
+                                    <param name="embed_code_version" value="3" />
+                                    <param name="site_root" value="" />
+                                    <param name="name" value="Nutritionfacts1/Dashboard1" />
+                                    <param name="tabs" value="no" />
+                                    <param name="toolbar" value="yes" />
+                                    <param name="static_image" value="https://public.tableau.com/static/images/Nu/Nutritionfacts1/Dashboard1/1.png" />
+                                    <param name="display_static_image" value="yes" />
+                                    <param name="display_spinner" value="yes" />
+                                    <param name="display_overlay" value="yes" />
+                                    <param name="language" value="en-US" />
+                                </object>
+                            </div>
+                            <script>
+                                const dashboard = document.getElementById('nutrition-dashboard');
+                                const tableauViz = dashboard.querySelector('.tableauViz');
+                                tableauViz.style.width = `${dashboard.clientWidth}px`;
+                                tableauViz.style.height = `${Math.min(960, Math.max(400, window.innerWidth * 0.69))}px`;
+
+                                const tableauScript = document.createElement('script');
+                                tableauScript.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+                                dashboard.insertBefore(tableauScript, tableauViz);
+                            </script>
+                            <p><a href="https://public.tableau.com/views/Nutritionfacts1/Dashboard1">Open on Tableau Public</a></p>
+                        </div>
+                        <div class="cooking-dishes">
+                            <h2 class="mb-3">Past dishes</h2>
+                            <div class="d-grid gap-4">
+                                <div class="ratio ratio-4x3 bg-light border rounded overflow-hidden">
+                                    <img src="assets/img/meal1.jpg" alt="Ground beef tacos" style="object-fit: cover;">
+                                </div>
+                                <div class="ratio ratio-4x3 bg-light border rounded overflow-hidden">
+                                    <img src="assets/img/meal2.jpg" alt="Ground beef tacos" style="object-fit: cover;">
+                                </div>
+                                <div class="ratio ratio-4x3 bg-light border rounded overflow-hidden">
+                                    <img src="assets/img/meal3.jpg" alt="Ground beef tacos" style="object-fit: cover;">
+                                </div>
+                            </div>
+                            <p><a href="#recipes">Jump to Recipes</a></p>
+                        </div>
+                        <div class="cooking-game-link">
+                            <a href="pantry-challenge.html">Play Pantry Challenge! <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Footer-->
+        <footer class="border-top">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-md-10 col-lg-8 col-xl-7">
+                        <ul class="list-inline text-center">
+                            <li class="list-inline-item">
+                                <a href="https://www.instagram.com/jakermiller27/"
+                                                                    target="_blank" rel="noopener" aria-label="Instagram">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="https://www.facebook.com/JakeRyanMiller27"
+                                    target="_blank" rel="noopener" aria-label="Facebook">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-facebook-f fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#!">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fas fa-circle fa-stack-2x"></i>
+                                        <i class="fab fa-github fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="small text-center text-muted fst-italic">Copyright &copy; Your Website 2023</div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
